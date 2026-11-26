@@ -1,0 +1,13 @@
+# Environment variables
+.env
+
+# Persistent server world & runtime data
+data-vanilla/
+
+# Automated backups & local notes
+BACKUPS/
+NOTAS/
+
+# Logs and archives
+*.log
+*.tar.gz

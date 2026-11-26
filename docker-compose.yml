@@ -1,0 +1,22 @@
+services:
+  minecraft-vanilla:
+    image: itzg/minecraft-server
+    container_name: mc-vanilla
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "${MC_VERSION:-26.3}"
+      MEMORY: "${MC_MEMORY:-5G}"
+      USE_AIKAR_FLAGS: "true"
+      ENABLE_WHITELIST: "TRUE"
+      HIDE_ONLINE_PLAYERS: "true"
+      MAX_PLAYERS: "${MAX_PLAYERS:-15}"
+      WHITELIST: "${MC_WHITELIST}"
+      SIMULATION_DISTANCE: "${SIMULATION_DISTANCE:-8}"
+      VIEW_DISTANCE: "${VIEW_DISTANCE:-20}"
+      DIFFICULTY: "${DIFFICULTY:-hard}"
+    volumes:
+      - ./data-vanilla:/data
+    restart: unless-stopped
